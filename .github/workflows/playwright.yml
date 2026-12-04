@@ -37,8 +37,9 @@ jobs:
     needs: playwright-version
     permissions:
       contents: read
+      packages: read
       pull-requests: write
-    uses: navikt/helsearbeidsgiver-frontend-workflows/.github/workflows/playwright-reusable-pnpm.yml@main
+    uses: ./.github/workflows/playwright-reusable-pnpm.yml
     with:
       playwright-version: ${{ needs.playwright-version.outputs.image-tag }}
       node-version: 24
