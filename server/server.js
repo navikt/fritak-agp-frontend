@@ -62,11 +62,11 @@ async function safelyParseJSON(possibleJsonData) {
 }
 
 const startServer = () => {
-  app.get('/health/is-alive', (req, res) => {
+  app.get(BASE_PATH + '/health/is-alive', (req, res) => {
     res.sendStatus(200);
   });
 
-  app.get('/health/is-ready', (req, res) => {
+  app.get(BASE_PATH + '/health/is-ready', (req, res) => {
     res.sendStatus(200);
   });
 

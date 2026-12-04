@@ -811,8 +811,8 @@ const Locales: Record<
     en: 'Unfortunately, a technical error has occurred'
   },
   SERVER_FEIL_ADVARSEL_TEXT: {
-    nb: 'Prøv igjen litt senere, og [kontakt oss gjerne dersom det ikke ordner seg.](https://arbeidsgiver.nav.no/kontakt-oss/)',
-    en: 'Please try again later and [feel free to contact us if it does not work out.](https://arbeidsgiver.nav.no/kontakt-oss/)'
+    nb: 'Prøv igjen litt senere, og [kontakt oss gjerne dersom det ikke ordner seg.](https://www.nav.no/arbeidsgiver/kontaktoss)',
+    en: 'Please try again later and [feel free to contact us if it does not work out.](https://www.nav.no/arbeidsgiver/kontaktoss)'
   },
   SERVER_FEIL_ADVARSEL_HIDE: {
     nb: 'Skjul denne meldingen.',
@@ -824,8 +824,8 @@ const Locales: Record<
     en: 'This information has already been submitted'
   },
   DUPLICATE_SUBMISSION_ADVARSEL_TEXT: {
-    nb: 'Denne innsendingen er allerede sendt inn tidligere, [kontakt oss dersom dette ikke stemmer med dine opplysninger.](https://arbeidsgiver.nav.no/kontakt-oss/)',
-    en: 'This submission has already been sendt at an earlier time, [feel free to contact us if you find this incorrect.](https://arbeidsgiver.nav.no/kontakt-oss/)'
+    nb: 'Denne innsendingen er allerede sendt inn tidligere, [kontakt oss dersom dette ikke stemmer med dine opplysninger.](https://www.nav.no/arbeidsgiver/kontaktoss)',
+    en: 'This submission has already been sendt at an earlier time, [feel free to contact us if you find this incorrect.](https://www.nav.no/arbeidsgiver/kontaktoss)'
   },
   DUPLICATE_SUBMISSION_ADVARSEL_HIDE: {
     nb: 'Skjul denne meldingen.',
