@@ -10,7 +10,7 @@ permissions:
   pull-requests: write
 
 env:
-  NODE_AUTH_TOKEN: ${{ secrets.READER_TOKEN }}
+  NODE_AUTH_TOKEN: ${{ secrets.READER_TOKEN || secrets.GITHUB_TOKEN }}
 
 jobs:
   Knip:
@@ -19,7 +19,9 @@ jobs:
     continue-on-error: true
     permissions:
       checks: write
+      contents: read
       issues: write
+      packages: read
       pull-requests: write
 
     steps:
