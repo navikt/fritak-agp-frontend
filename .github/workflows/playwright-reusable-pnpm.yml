@@ -1,0 +1,98 @@
+name: playwright-tests
+
+on:
+  workflow_call:
+    inputs:
+      playwright-version:
+        required: true
+        type: string
+      node-version:
+        required: true
+        type: string
+      matrix:
+        required: true
+        type: string
+    secrets:
+      npm_reader_token:
+        required: false
+
+permissions:
+  contents: read
+  packages: read
+  pull-requests: write
+
+jobs:
+  playwright-tests:
+    timeout-minutes: 60
+    runs-on: ubuntu-latest
+    container: mcr.microsoft.com/playwright:${{ inputs.playwright-version }}
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(inputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6.1.1
+        with:
+          package_json_file: ./package.json
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ inputs.node-version }}
+          cache: "pnpm"
+          cache-dependency-path: ./pnpm-lock.yaml
+          registry-url: "https://npm.pkg.github.com"
+      - name: Install dependencies
+        env:
+          NPM_AUTH_TOKEN: ${{ secrets.npm_reader_token || github.token }}
+          NODE_AUTH_TOKEN: ${{ secrets.npm_reader_token || github.token }}
+        run: pnpm install --frozen-lockfile
+      - name: Run Playwright tests
+        env:
+          HOME: /root
+          CI: "true"
+        run: pnpm exec playwright test --shard=${{ matrix.shardIndex }}/${{ matrix.shardTotal }}
+      - name: Upload blob report to GitHub Actions Artifacts
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: blob-report-${{ matrix.shardIndex }}
+          path: ./blob-report
+          retention-days: 1
+
+  merge-reports:
+    if: ${{ !cancelled() }}
+    needs: [playwright-tests]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ inputs.node-version }}
+      - name: Download blob reports from GitHub Actions Artifacts
+        uses: actions/download-artifact@v8
+        with:
+          path: all-blob-reports
+          pattern: blob-report-*
+          merge-multiple: true
+      - name: Check for blob reports
+        id: reports
+        env:
+          TEST_RESULT: ${{ needs.playwright-tests.result }}
+        run: |
+          if compgen -G 'all-blob-reports/*.zip' > /dev/null; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          elif [ "$TEST_RESULT" = success ]; then
+            echo "::error::Playwright tests succeeded but produced no blob reports"
+            exit 1
+          else
+            echo "::warning::Playwright tests failed before producing blob reports"
+          fi
+      - name: Merge into HTML Report
+        if: steps.reports.outputs.available == 'true'
+        run: npx playwright@latest merge-reports --reporter html ./all-blob-reports
+      - name: Upload HTML report
+        if: steps.reports.outputs.available == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: html-report--attempt-${{ github.run_attempt }}
+          path: playwright-report
+          retention-days: 14
