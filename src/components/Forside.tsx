@@ -1,4 +1,3 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
 import lenker, { buildLenke } from '../config/lenker';
 import { Language } from '../locale/Language';

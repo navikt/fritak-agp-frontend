@@ -1,4 +1,4 @@
-import React, { createContext, useState, FC, ReactNode, useMemo } from 'react';
+import { createContext, useState, FC, ReactNode, useMemo } from 'react';
 import { ValidationResponse } from '../state/validation/ValidationResponse';
 import { GravidSoknadResponse } from '../api/gravid/GravidSoknadResponse';
 
