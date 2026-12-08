@@ -49,7 +49,7 @@ spec:
         - host: '{{{outbound-external-host}}}'
       rules:
         - application: nav-dekoratoren
-          namespace: personbruker
+          namespace: navno
   frontend:
     generatedConfig:
       mountPath: /var/dist/src/nais.js
