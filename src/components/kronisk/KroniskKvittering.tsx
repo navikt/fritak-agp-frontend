@@ -21,7 +21,7 @@ const KroniskKvittering = () => {
 
   const harVedlegg: boolean = response?.response?.harVedlegg ? true : false;
   const fravaer = response?.response?.fravaer;
-  const navn = response?.response?.navn;
+  const identitetsnummer = response?.response?.identitetsnummer;
   const sendtAvNavn = response?.response?.sendtAvNavn;
   const opprettet = response?.response?.opprettet;
 
@@ -47,7 +47,7 @@ const KroniskKvittering = () => {
           <Heading size='small' level='2'>
             Detaljer fra søknaden:
           </Heading>
-          <BodyLong className='luft-under'>Navn: {navn}</BodyLong>
+          <BodyLong className='luft-under'>Fødselsnummer: {identitetsnummer}</BodyLong>
           <BodyLong className='luft-under'>
             <Dokumentasjon harVedlegg={harVedlegg} />
           </BodyLong>

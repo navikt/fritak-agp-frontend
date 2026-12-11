@@ -26,7 +26,7 @@ const GravidKvittering = () => {
   const tiltakBeskrivelse = response?.response?.tiltakBeskrivelse;
   const omplassering = response?.response?.omplassering;
   const omplasseringAarsak = response?.response?.omplasseringAarsak;
-  const navn = response?.response?.navn;
+  const identitetsnummer = response?.response?.identitetsnummer;
   const sendtAvNavn = response?.response?.sendtAvNavn;
   const harVedlegg: boolean = response?.response?.harVedlegg ? true : false;
   const opprettet = response?.response?.opprettet;
@@ -47,7 +47,7 @@ const GravidKvittering = () => {
         <Heading size='small' level='2'>
           Detaljer fra søknaden:
         </Heading>
-        <BodyLong className='luft-under'>Navn: {navn}</BodyLong>
+        <BodyLong className='luft-under'>Fødselsnummer: {identitetsnummer}</BodyLong>
         <BodyLong className='luft-under'>
           Tilrettelegging av arbeidsdagen {tilrettelegge ? 'er' : 'er ikke'} forsøkt
         </BodyLong>
