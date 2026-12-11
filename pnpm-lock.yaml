@@ -190,7 +190,7 @@ importers:
         version: 2.2.1
       '@navikt/nav-dekoratoren-moduler':
         specifier: ^5.0.0
-        version: 5.0.0(html-react-parser@6.1.10(@types/react@19.3.3)(react@19.3.1))(react@19.3.1)
+        version: 5.0.0(html-react-parser@6.1.11(@types/react@19.3.3)(react@19.3.1))(react@19.3.1)
       '@navikt/textparser':
         specifier: ^2.5.0
         version: 2.5.0(react@19.3.1)
@@ -201,8 +201,8 @@ importers:
         specifier: ^4.4.0
         version: 4.4.0
       html-react-parser:
-        specifier: ^6.1.10
-        version: 6.1.10(@types/react@19.3.3)(react@19.3.1)
+        specifier: ^6.1.11
+        version: 6.1.11(@types/react@19.3.3)(react@19.3.1)
       i18next:
         specifier: ^27.2.11
         version: 27.2.11(@typescript/typescript6@6.0.2)
@@ -2887,8 +2887,8 @@ packages:
   html-parse-stringify@4.0.1:
     resolution: {integrity: sha512-0zHsZJrK7S3K2aucXWL6ycoYJ/iNtIcFHC/nYQgFklPtrv5LpJctIiSCroWZWeuoXvuyFdzp6KzjJQ+OT5MfFw==}
 
-  html-react-parser@6.1.10:
-    resolution: {integrity: sha512-MMsfO02B6eUl+Tvl5zR07nU8BgvBZwP6tcrjHOGjyzAy4/kQ6ltnVdplrCbJYj8LuxJ3NrgAvezlSJiNkiPa8A==}
+  html-react-parser@6.1.11:
+    resolution: {integrity: sha512-cAV+oyoVNrpWVraKfHnMsGqcXLv7YciJIYVd6NqkZa6MjqwshrJo//v2iyoE9Sb4LlIi7wnVjAsbAvIsFgR+fA==}
     peerDependencies:
       '@types/react': 0.14 || 15 || 16 || 17 || 18 || 19
       react: 0.14 || 15 || 16 || 17 || 18 || 19
@@ -5173,11 +5173,11 @@ snapshots:
 
   '@navikt/fnrvalidator@2.2.1': {}
 
-  '@navikt/nav-dekoratoren-moduler@5.0.0(html-react-parser@6.1.10(@types/react@19.3.3)(react@19.3.1))(react@19.3.1)':
+  '@navikt/nav-dekoratoren-moduler@5.0.0(html-react-parser@6.1.11(@types/react@19.3.3)(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@navikt/analytics-types': 0.0.13
       csp-header: 6.4.0
-      html-react-parser: 6.1.10(@types/react@19.3.3)(react@19.3.1)
+      html-react-parser: 6.1.11(@types/react@19.3.3)(react@19.3.1)
       js-cookie: 3.0.7
       react: 19.3.1
 
@@ -6999,7 +6999,7 @@ snapshots:
 
   html-parse-stringify@4.0.1: {}
 
-  html-react-parser@6.1.10(@types/react@19.3.3)(react@19.3.1):
+  html-react-parser@6.1.11(@types/react@19.3.3)(react@19.3.1):
     dependencies:
       domhandler: 6.0.1
       html-dom-parser: 8.0.2
