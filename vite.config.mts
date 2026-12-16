@@ -44,7 +44,6 @@ export default defineConfig({
         codeSplitting: {
           groups: [
             { name: 'vendor-react', test: /[\\/]node_modules[\\/](react|react-dom)[\\/]/ },
-            { name: 'vendor-nav', test: /[\\/]node_modules[\\/]@navikt[\\/](ds-react|aksel-icons)[\\/]/ },
             { name: 'vendor-nav-dekorator', test: /[\\/]node_modules[\\/]@navikt[\\/]nav-dekoratoren-moduler[\\/]/ },
             { name: 'vendor-i18n', test: /[\\/]node_modules[\\/](i18next|react-i18next)[\\/]/ }
           ]
