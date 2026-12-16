@@ -22,12 +22,12 @@ async function bootApp() {
 
   // Lazy load Faro telemetry for non-local environments
   if (env.environmentMode !== EnvironmentType.LOCAL) {
-    Promise.all([import('@grafana/faro-web-sdk'), import('@grafana/faro-web-tracing'), import('./nais.js')])
-      .then(([{ getWebInstrumentations, initializeFaro }, { TracingInstrumentation }, { default: nais }]) => {
+    Promise.all([import('@grafana/faro-web-sdk'), import('./nais.js')])
+      .then(([{ getWebInstrumentations, initializeFaro }, { default: nais }]) => {
         initializeFaro({
           url: nais.telemetryCollectorURL,
           app: nais.app,
-          instrumentations: [...getWebInstrumentations(), new TracingInstrumentation()]
+          instrumentations: getWebInstrumentations()
         });
       })
       .catch((error) => {

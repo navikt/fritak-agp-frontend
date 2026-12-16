@@ -28,16 +28,12 @@ vi.mock('./mocks/browser', () => ({
 
 // Mock Faro
 const mockInitializeFaro = vi.fn();
-const mockGetWebInstrumentations = vi.fn(() => []);
-const mockTracingInstrumentation = vi.fn();
+const webInstrumentations = [{ name: 'web' }];
+const mockGetWebInstrumentations = vi.fn(() => webInstrumentations);
 
 vi.mock('@grafana/faro-web-sdk', () => ({
   getWebInstrumentations: mockGetWebInstrumentations,
   initializeFaro: mockInitializeFaro
-}));
-
-vi.mock('@grafana/faro-web-tracing', () => ({
-  TracingInstrumentation: mockTracingInstrumentation
 }));
 
 vi.mock('./nais.js', () => ({
@@ -57,7 +53,6 @@ describe('index.tsx', () => {
     mockWorkerStart.mockClear();
     mockInitializeFaro.mockClear();
     mockGetWebInstrumentations.mockClear();
-    mockTracingInstrumentation.mockClear();
 
     // Setup DOM
     document.body.innerHTML = '<div id="root"></div>';
@@ -124,7 +119,7 @@ describe('index.tsx', () => {
     expect(mockInitializeFaro).toHaveBeenCalledWith({
       url: 'https://telemetry.test.nav.no',
       app: { name: 'fritak-agp', version: '1.0.0' },
-      instrumentations: expect.any(Array)
+      instrumentations: webInstrumentations
     });
   });
 
@@ -144,25 +139,6 @@ describe('index.tsx', () => {
     await new Promise((resolve) => setTimeout(resolve, 100));
 
     expect(mockInitializeFaro).toHaveBeenCalled();
-  });
-
-  it('should include TracingInstrumentation in Faro instrumentations', async () => {
-    mockEnv = { environmentMode: EnvironmentType.PROD };
-    vi.doMock('./config/environment', () => ({
-      default: mockEnv,
-      EnvironmentType
-    }));
-    vi.doMock('./config/isDev', () => ({
-      default: () => false
-    }));
-
-    await import('./index');
-
-    // Wait for the lazy-loaded Faro to initialize
-    await new Promise((resolve) => setTimeout(resolve, 100));
-
-    expect(mockGetWebInstrumentations).toHaveBeenCalled();
-    expect(mockTracingInstrumentation).toHaveBeenCalled();
   });
 
   it('should log error when Faro initialization fails', async () => {
