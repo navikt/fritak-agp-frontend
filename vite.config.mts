@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import navBrowserTargets from '@navikt/browserslist-config-public/vite';
 import { visualizer } from 'rollup-plugin-visualizer';
 import viteCompression from 'vite-plugin-compression';
 
@@ -13,6 +14,7 @@ export default defineConfig({
   },
   plugins: [
     react(),
+    navBrowserTargets(),
     viteCompression({ algorithm: 'brotliCompress' }),
     ...(process.env.ANALYZE === 'true'
       ? [

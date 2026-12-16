@@ -33,9 +33,7 @@
   "engineStrict": true,
   "browserslist": {
     "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
+      "extends @navikt/browserslist-config-public"
     ],
     "development": [
       "last 1 chrome version",
