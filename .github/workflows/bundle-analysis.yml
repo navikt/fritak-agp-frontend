@@ -80,11 +80,34 @@ jobs:
           stats.jsSize = stats.assets.filter(a => a.name.endsWith('.js')).reduce((sum, a) => sum + a.size, 0);
           stats.cssSize = stats.assets.filter(a => a.name.endsWith('.css')).reduce((sum, a) => sum + a.size, 0);
 
+          const manifest = JSON.parse(fs.readFileSync('dist/.vite/manifest.json', 'utf-8'));
+          const frontPageAssets = new Set();
+          const visitedChunks = new Set();
+
+          function collectFrontPageAssets(key) {
+            if (visitedChunks.has(key)) return;
+            const chunk = manifest[key];
+            if (!chunk) throw new Error(`Missing Vite manifest entry: ${key}`);
+            visitedChunks.add(key);
+            frontPageAssets.add(chunk.file);
+            for (const css of chunk.css ?? []) frontPageAssets.add(css);
+            for (const importedChunk of chunk.imports ?? []) collectFrontPageAssets(importedChunk);
+          }
+
+          collectFrontPageAssets('index.html');
+          collectFrontPageAssets('src/components/Forside.tsx');
+          stats.frontPageTransferSize = [...frontPageAssets].reduce((sum, asset) => {
+            const rawPath = path.join('dist', asset);
+            const brotliPath = `${rawPath}.br`;
+            return sum + fs.statSync(fs.existsSync(brotliPath) ? brotliPath : rawPath).size;
+          }, 0);
+
           fs.writeFileSync('dist/analyze/bundle-stats.json', JSON.stringify(stats, null, 2));
           console.log(`Generated stats for ${stats.assets.length} assets`);
           console.log(`  JS:  ${(stats.jsSize / 1024).toFixed(2)} KB`);
           console.log(`  CSS: ${(stats.cssSize / 1024).toFixed(2)} KB`);
           console.log(`  Total: ${(stats.totalSize / 1024).toFixed(2)} KB`);
+          console.log(`  Front page (Brotli): ${(stats.frontPageTransferSize / 1024).toFixed(2)} KB`);
           EOF
 
       - name: Upload bundle stats
@@ -143,6 +166,8 @@ jobs:
           const baseSizes = base ? base.assets.reduce((acc, a) => { acc[a.name] = a.size; return acc; }, {}) : {};
 
           let report = '## 📦 Bundle Size Report (Vite)\n\n';
+          const frontPageMetric = 'Front page JS + CSS (Brotli)';
+          const frontPageSize = formatSize(current.frontPageTransferSize);
 
           if (base) {
             const diff = current.totalSize - base.totalSize;
@@ -155,7 +180,13 @@ jobs:
             report += `|--------|------|---------|--------|\n`;
             report += `| **Total** | ${formatSize(base.totalSize)} | ${formatSize(current.totalSize)} | ${emoji} ${formatBytes(diff)} (${pctChange}%) |\n`;
             report += `| JS | ${formatSize(base.jsSize || 0)} | ${formatSize(current.jsSize)} | ${formatBytes(jsDiff)} |\n`;
-            report += `| CSS | ${formatSize(base.cssSize || 0)} | ${formatSize(current.cssSize)} | ${formatBytes(cssDiff)} |\n\n`;
+            report += `| CSS | ${formatSize(base.cssSize || 0)} | ${formatSize(current.cssSize)} | ${formatBytes(cssDiff)} |\n`;
+            const baseFrontPageSize = base.frontPageTransferSize;
+            const baseFrontPage = baseFrontPageSize == null ? '—' : formatSize(baseFrontPageSize);
+            const frontPageChange = baseFrontPageSize == null
+              ? '—'
+              : formatBytes(current.frontPageTransferSize - baseFrontPageSize);
+            report += `| ${frontPageMetric} | ${baseFrontPage} | ${frontPageSize} | ${frontPageChange} |\n\n`;
 
             // Find changes
             const allChunks = new Set([...Object.keys(currentSizes), ...Object.keys(baseSizes)]);
@@ -198,7 +229,8 @@ jobs:
             report += `|--------|------|\n`;
             report += `| **Total** | ${formatSize(current.totalSize)} |\n`;
             report += `| JS | ${formatSize(current.jsSize)} |\n`;
-            report += `| CSS | ${formatSize(current.cssSize)} |\n\n`;
+            report += `| CSS | ${formatSize(current.cssSize)} |\n`;
+            report += `| ${frontPageMetric} | ${frontPageSize} |\n\n`;
 
             report += `### Largest Chunks\n\n`;
             report += `| Chunk | Size |\n`;
@@ -212,6 +244,7 @@ jobs:
             report += `\n> ℹ️ No baseline found for comparison (first run on main branch)\n`;
           }
 
+          report += '\nFront page size uses Brotli files when available and raw bytes otherwise. It excludes telemetry, images and other routes.\n';
           fs.writeFileSync('bundle-report.md', report);
           console.log(report);
           EOF
