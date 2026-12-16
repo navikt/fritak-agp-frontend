@@ -237,6 +237,9 @@ importers:
       '@navikt/aksel':
         specifier: ^8.24.0
         version: 8.24.0(supports-color@8.1.1)
+      '@navikt/browserslist-config-public':
+        specifier: ^1.0.1
+        version: 1.0.1
       '@playwright/test':
         specifier: ^1.65.2
         version: 1.65.2
@@ -964,6 +967,10 @@ packages:
   '@navikt/analytics-types@0.0.13':
     resolution: {integrity: sha512-ovUm0R2Pe+Uj60FMy9dg0s6mYcB0jDQAXHdHGQHMe1GHU/15lqkoqyyXkdjlHn/hKjJNI56+xlspUTz3oJjevw==, tarball: https://npm.pkg.github.com/download/@navikt/analytics-types/0.0.13/c97e766c2653404ee362936bec5e14e867b0b909}
     engines: {node: '>=20.0.0', npm: '>=9.0.0'}
+
+  '@navikt/browserslist-config-public@1.0.1':
+    resolution: {integrity: sha512-+2/FDapYJnsIiaMpkIcmDp2FCEBRkyYCDwXer20OcxdePzEX/sUWT5u9pgnNaZX2caPG6dyMO3vGy0xKoaMtMA==, tarball: https://npm.pkg.github.com/download/@navikt/browserslist-config-public/1.0.1/816ff0885a9db807068afaec197a7d8ec194d258}
+    engines: {node: '>=24'}
 
   '@navikt/ds-css@8.24.0':
     resolution: {integrity: sha512-3ZOiD48WtJ7pXQopVN2KSYDREY5qO1D7xWFj6X8vNRDTYHgw51N2Oq07OEe9sNcDjvJd/sk5rD3NET+Hq/4bBw==, tarball: https://npm.pkg.github.com/download/@navikt/ds-css/8.24.0/cf2dd5efd2a710d99e55b9796e81f881661ed5e7}
@@ -5197,6 +5204,8 @@ snapshots:
       - supports-color
 
   '@navikt/analytics-types@0.0.13': {}
+
+  '@navikt/browserslist-config-public@1.0.1': {}
 
   '@navikt/ds-css@8.24.0': {}
 

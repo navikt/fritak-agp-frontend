@@ -1,12 +1,4 @@
 {
-  "ignore": [
-    "src/setupTests.ts",
-    "__mocks__/**",
-    "server/**",
-    "typings/**",
-    "src/mock/**",
-    "src/nais.js",
-    ".yarn/**"
-  ],
-  "ignoreDependencies": ["@navikt/aksel"]
+  "ignore": ["src/setupTests.ts", "__mocks__/**", "server/**", "typings/**", "src/mock/**", "src/nais.js", ".yarn/**"],
+  "ignoreDependencies": ["@eslint/eslintrc", "@navikt/aksel", "pino-socket", "@navikt/browserslist-config-public"]
 }
