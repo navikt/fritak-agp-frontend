@@ -1,11 +1,11 @@
 import React, { useEffect } from 'react';
 import './EksempelLonningsdager.scss';
-import eksempel1 from '../../static/eksempel1.png';
-import eksempel2 from '../../static/eksempel2.png';
-import eksempel3 from '../../static/eksempel3.png';
-import eksempel4 from '../../static/eksempel4.png';
-import eksempel5 from '../../static/eksempel5.png';
-import eksempel6 from '../../static/eksempel6.png';
+import eksempel1 from '../../static/eksempel1.webp';
+import eksempel2 from '../../static/eksempel2.webp';
+import eksempel3 from '../../static/eksempel3.webp';
+import eksempel4 from '../../static/eksempel4.webp';
+import eksempel5 from '../../static/eksempel5.webp';
+import eksempel6 from '../../static/eksempel6.webp';
 import { Accordion, BodyLong } from '@navikt/ds-react';
 import Side from '../felles/Side/Side';
 const EksempelLonningsdager = () => {
