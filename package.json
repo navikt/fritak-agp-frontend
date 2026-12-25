@@ -51,7 +51,7 @@
     "@navikt/textparser": "^2.5.0",
     "@navikt/virksomhetsvelger": "^2.2.0",
     "date-fns": "^4.4.0",
-    "html-react-parser": "^6.1.12",
+    "html-react-parser": "^6.1.13",
     "i18next": "^27.2.13",
     "jsdom": "^31.3.0",
     "react": "^19.3.1",
