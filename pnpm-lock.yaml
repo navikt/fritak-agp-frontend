@@ -171,8 +171,8 @@ importers:
   .:
     dependencies:
       '@grafana/faro-web-sdk':
-        specifier: ^2.16.1
-        version: 2.16.1
+        specifier: ^2.18.0
+        version: 2.18.0
       '@navikt/aksel-icons':
         specifier: ^8.24.0
         version: 8.24.0
@@ -840,11 +840,11 @@ packages:
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
 
-  '@grafana/faro-core@2.16.1':
-    resolution: {integrity: sha512-Zrgm7vIcV7D2Uz/O1kLtgN6yk3LwjxTG803QO2LIJLF4wqG2bhNkPIhEsoFTjeVBGW4tIfzzqcO+Ogi4AGtTtg==}
+  '@grafana/faro-core@2.18.0':
+    resolution: {integrity: sha512-SKoAS+CknZ7fdRLjtG+VMoa9IBZt0cLKNgwvaoIZGoRhCfnmgD4GoQWY0miAmz4GmFUoqOEXL6q8ozA24axuuw==}
 
-  '@grafana/faro-web-sdk@2.16.1':
-    resolution: {integrity: sha512-uRTWA16u2eQ/suNVe00jfEA8oZyX/ABb9EAzmpmrq8mSfd5Alik8cxn1rSIed3Au2In/yn4O3l0ONdK70NueKA==}
+  '@grafana/faro-web-sdk@2.18.0':
+    resolution: {integrity: sha512-2quGlviGiq+rdzjqQpkNpVDV0YGj+ghXyNUPfkOHRQri6CAGIhPs/KAVrK1XFuEH9dddze0IDGQOpqtm7JVaEA==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -4953,14 +4953,14 @@ snapshots:
 
   '@floating-ui/utils@0.2.12': {}
 
-  '@grafana/faro-core@2.16.1':
+  '@grafana/faro-core@2.18.0':
     dependencies:
       '@opentelemetry/api': 1.10.0
       '@opentelemetry/otlp-transformer': 0.223.0(@opentelemetry/api@1.10.0)
 
-  '@grafana/faro-web-sdk@2.16.1':
+  '@grafana/faro-web-sdk@2.18.0':
     dependencies:
-      '@grafana/faro-core': 2.16.1
+      '@grafana/faro-core': 2.18.0
       ua-parser-js: 1.0.42
       web-vitals: 6.2.3
 
